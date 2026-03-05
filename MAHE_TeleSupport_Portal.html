@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAHE Tele-Support Knowledge Portal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --surface: #171b26;
+    --surface2: #1e2333;
+    --surface3: #252b3d;
+    --border: #2a3050;
+    --accent: #e8532a;
+    --accent2: #f5a623;
+    --accent3: #3a8cff;
+    --success: #2ecc8c;
+    --danger: #e84040;
+    --text: #e8ecf7;
+    --text2: #9aa3bf;
+    --text3: #5c6480;
+    --nav-h: 60px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── TOP BAR ── */
+  #topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+    gap: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 24px;
+    flex-shrink: 0;
+  }
+
+  .brand-logo {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: #fff;
+  }
+
+  .brand-text {
+    font-size: 13px; font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+  }
+
+  .brand-text span { color: var(--accent); }
+
+  nav {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    flex: 1;
+  }
+
+  nav::-webkit-scrollbar { display: none; }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+
+  nav a:hover { background: var(--surface2); color: var(--text); }
+  nav a.active { background: var(--accent); color: #fff; }
+
+  .nav-icon { font-size: 14px; }
+
+  .status-pill {
+    margin-left: auto;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    background: rgba(46,204,140,0.12);
+    border: 1px solid rgba(46,204,140,0.25);
+    border-radius: 20px;
+    font-size: 11px;
+    color: var(--success);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .pulse {
+    width: 7px; height: 7px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── MAIN ── */
+  main {
+    padding-top: calc(var(--nav-h) + 24px);
+    padding-bottom: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    margin-bottom: 28px;
+  }
+
+  .page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .page-header p {
+    font-size: 13px;
+    color: var(--text2);
+  }
+
+  .page-header .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: rgba(232,83,42,0.12);
+    border: 1px solid rgba(232,83,42,0.3);
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  @media(max-width: 900px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .icon-orange { background: rgba(232,83,42,0.15); }
+  .icon-blue { background: rgba(58,140,255,0.15); }
+  .icon-green { background: rgba(46,204,140,0.15); }
+  .icon-yellow { background: rgba(245,166,35,0.15); }
+  .icon-red { background: rgba(232,64,64,0.15); }
+  .icon-purple { background: rgba(160,100,255,0.15); }
+
+  .card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .card h3 .sub { display: block; font-size: 11px; color: var(--text3); font-weight: 400; margin-top: 2px; }
+
+  /* ── LIST ITEMS ── */
+  .item-list { list-style: none; }
+
+  .item-list li {
+    padding: 9px 0;
+    font-size: 13px;
+    color: var(--text2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+
+  .item-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .item-list li::before {
+    content: '›';
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── SPEC ROWS ── */
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .spec-key { color: var(--text2); }
+  .spec-val {
+    font-weight: 500;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    text-align: right;
+    max-width: 60%;
+  }
+
+  /* ── CALL FLOW ── */
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .flow-step {
+    display: flex;
+    gap: 14px;
+    position: relative;
+  }
+
+  .flow-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 38px;
+    width: 2px;
+    height: calc(100% - 10px);
+    background: var(--border);
+  }
+
+  .step-num {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--surface3);
+    border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .step-content {
+    padding-bottom: 20px;
+    flex: 1;
+  }
+
+  .step-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .step-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+
+  /* ── PROCESS FLOW ── */
+  .process-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .process-step {
+    display: flex;
+    gap: 16px;
+    position: relative;
+  }
+
+  .process-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 42px;
+    width: 2px;
+    height: calc(100% - 14px);
+    background: linear-gradient(to bottom, var(--accent3), transparent);
+  }
+
+  .process-num {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(58,140,255,0.15);
+    border: 2px solid var(--accent3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    color: var(--accent3);
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .process-content {
+    padding-bottom: 22px;
+    flex: 1;
+  }
+
+  .process-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .process-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.55;
+  }
+
+  .process-desc ul {
+    list-style: none;
+    margin-top: 6px;
+  }
+
+  .process-desc ul li {
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+    font-size: 12px;
+  }
+
+  .process-desc ul li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent3);
+  }
+
+  /* ── DO / DONT ── */
+  .dos-donts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  @media(max-width: 700px) { .dos-donts-grid { grid-template-columns: 1fr; } }
+
+  .do-item, .dont-item {
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+
+  .do-item {
+    background: rgba(46,204,140,0.07);
+    border: 1px solid rgba(46,204,140,0.2);
+    color: #c6f0dc;
+  }
+
+  .dont-item {
+    background: rgba(232,64,64,0.07);
+    border: 1px solid rgba(232,64,64,0.2);
+    color: #f5c5c5;
+  }
+
+  .do-icon { color: var(--success); font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+  .dont-icon { color: var(--danger); font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  .do-item .example, .dont-item .example {
+    margin-top: 5px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 5px 8px;
+    border-radius: 4px;
+    display: block;
+  }
+
+  .do-item .example { background: rgba(46,204,140,0.1); color: var(--success); }
+  .dont-item .example { background: rgba(232,64,64,0.1); color: var(--danger); }
+
+  /* ── FAQ ── */
+  .faq-cat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: 2px;
+    transition: all 0.15s;
+  }
+
+  .faq-cat-header:hover { background: var(--surface3); }
+
+  .faq-cat-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .faq-count {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  .faq-arrow {
+    color: var(--text3);
+    font-size: 12px;
+    transition: transform 0.2s;
+  }
+
+  .faq-cat.open .faq-arrow { transform: rotate(90deg); }
+
+  .faq-items {
+    display: none;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+  }
+
+  .faq-cat.open .faq-items { display: block; }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-item:last-child { border-bottom: none; }
+
+  .faq-q {
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--surface);
+    transition: background 0.12s;
+  }
+
+  .faq-q:hover { background: var(--surface2); }
+
+  .faq-q-text {
+    font-size: 13px;
+    color: var(--text);
+    flex: 1;
+    line-height: 1.5;
+  }
+
+  .faq-q-icon {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(58,140,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    color: var(--accent3);
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-weight: 700;
+  }
+
+  .faq-toggle {
+    color: var(--text3);
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 4px;
+    transition: transform 0.2s;
+  }
+
+  .faq-item.open .faq-toggle { transform: rotate(90deg); }
+
+  .faq-a {
+    display: none;
+    padding: 0 16px 14px 46px;
+    background: var(--surface);
+  }
+
+  .faq-item.open .faq-a { display: block; }
+
+  .faq-a-text {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  .faq-a-text ul { list-style: none; margin-top: 6px; }
+
+  .faq-a-text ul li {
+    padding: 3px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .faq-a-text ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent3);
+    font-size: 10px;
+  }
+
+  .faq-a-text .code {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    background: var(--surface3);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--accent2);
+    margin: 2px 0;
+  }
+
+  /* ── URL CARD ── */
+  .url-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .url-item:last-child { border-bottom: none; }
+
+  .url-icon {
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    background: rgba(58,140,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .url-label { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .url-link {
+    font-size: 11px;
+    color: var(--accent3);
+    font-family: 'DM Mono', monospace;
+    word-break: break-all;
+    text-decoration: none;
+  }
+  .url-link:hover { text-decoration: underline; }
+
+  /* ── ESCALATION ── */
+  .escalation-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .esc-badge {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .l1 { background: rgba(46,204,140,0.15); color: var(--success); border: 2px solid rgba(46,204,140,0.3); }
+  .l2 { background: rgba(245,166,35,0.15); color: var(--accent2); border: 2px solid rgba(245,166,35,0.3); }
+  .l3 { background: rgba(232,64,64,0.15); color: var(--danger); border: 2px solid rgba(232,64,64,0.3); }
+
+  .esc-info h4 { font-size: 13px; font-weight: 600; color: var(--text); }
+  .esc-info p { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+  /* ── GOLDEN RULES ── */
+  .rule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+  }
+
+  .rule-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rule-n {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(232,83,42,0.1);
+    border-radius: 4px;
+    padding: 2px 6px;
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── INFO BANNER ── */
+  .info-banner {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
+  .info-banner.warning {
+    background: rgba(245,166,35,0.08);
+    border: 1px solid rgba(245,166,35,0.25);
+    color: #f0d090;
+  }
+
+  .info-banner.info {
+    background: rgba(58,140,255,0.08);
+    border: 1px solid rgba(58,140,255,0.25);
+    color: #b0ccf5;
+  }
+
+  .info-banner.danger {
+    background: rgba(232,64,64,0.08);
+    border: 1px solid rgba(232,64,64,0.25);
+    color: #f5b0b0;
+  }
+
+  /* ── SECTION ROW DIVIDER ── */
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    margin: 24px 0 12px;
+  }
+
+  /* ── WIDE CARD ── */
+  .card.full { grid-column: 1 / -1; }
+
+  /* ── GREETING SCRIPT ── */
+  .script-box {
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-top: 10px;
+  }
+
+  .script-box strong { color: var(--accent2); font-style: normal; }
+
+  /* ── TAG BADGES ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .badge-orange { background: rgba(232,83,42,0.15); color: var(--accent); border: 1px solid rgba(232,83,42,0.3); }
+  .badge-blue { background: rgba(58,140,255,0.15); color: var(--accent3); border: 1px solid rgba(58,140,255,0.3); }
+  .badge-green { background: rgba(46,204,140,0.15); color: var(--success); border: 1px solid rgba(46,204,140,0.3); }
+  .badge-red { background: rgba(232,64,64,0.15); color: var(--danger); border: 1px solid rgba(232,64,64,0.3); }
+
+  /* ── SEARCH ── */
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin-bottom: 20px;
+  }
+
+  .search-bar input {
+    background: none;
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .search-bar input::placeholder { color: var(--text3); }
+
+  .search-icon { color: var(--text3); font-size: 14px; }
+
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<div id="topbar">
+  <div class="brand">
+    <div class="brand-logo">M</div>
+    <div class="brand-text">MAHE <span>Support</span><br>Knowledge Portal</div>
+  </div>
+  <nav>
+    <a class="active" onclick="showSection('handbook')" data-section="handbook">
+      <span class="nav-icon">📋</span> Training Handbook
+    </a>
+    <a onclick="showSection('sysreq')" data-section="sysreq">
+      <span class="nav-icon">💻</span> System Requirements
+    </a>
+    <a onclick="showSection('examinfo')" data-section="examinfo">
+      <span class="nav-icon">📝</span> Exam Instructions
+    </a>
+    <a onclick="showSection('process')" data-section="process">
+      <span class="nav-icon">🔄</span> Exam Process
+    </a>
+    <a onclick="showSection('dos')" data-section="dos">
+      <span class="nav-icon">✅</span> Do's
+    </a>
+    <a onclick="showSection('donts')" data-section="donts">
+      <span class="nav-icon">🚫</span> Don'ts
+    </a>
+    <a onclick="showSection('faq')" data-section="faq">
+      <span class="nav-icon">🔧</span> Troubleshooting FAQ
+    </a>
+    <a onclick="showSection('manual')" data-section="manual">
+      <span class="nav-icon">📁</span> Process Manual
+    </a>
+  </nav>
+  <div class="status-pill">
+    <div class="pulse"></div>
+    LIVE SUPPORT
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- ══════════════════════════════════════════
+       1. TRAINING HANDBOOK
+  ══════════════════════════════════════════ -->
+  <div id="handbook" class="section active">
+    <div class="page-header">
+      <div class="tag">📋 Section 1</div>
+      <h1>Telecaller Training Handbook</h1>
+      <p>Structured guide for tele-support agents supporting MAHE Remote Proctored Examination candidates</p>
+    </div>
+
+    <div class="info-banner warning">
+      <span>⚡</span>
+      <div><strong>Quick Reference:</strong> This handbook covers responsibilities, communication guidelines, standard call flow, and escalation procedures. Keep this open during all live support calls.</div>
+    </div>
+
+    <p class="section-label">Program Overview</p>
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <div class="card-icon icon-orange">🎯</div>
+        <h3>Program Objectives</h3>
+      </div>
+      <ul class="item-list">
+        <li>Provide accurate and timely candidate support for the MAHE Remote Proctored Entrance Examination</li>
+        <li>Reduce technical issues before the exam and ensure smooth exam operations</li>
+        <li>Maintain professional communication standards throughout all interactions</li>
+        <li>Ensure consistent support delivery across the entire tele-support team</li>
+      </ul>
+    </div>
+
+    <p class="section-label">Core Responsibilities & Communication</p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-blue">👤</div>
+          <h3>Telecaller Responsibilities<span class="sub">First level of candidate support</span></h3>
+        </div>
+        <ul class="item-list">
+          <li>Assist candidates with exam login and credential verification</li>
+          <li>Guide candidates through Safe Exam Browser (SEB) installation</li>
+          <li>Provide troubleshooting guidance for technical issues</li>
+          <li>Clarify exam instructions and day-of procedures</li>
+          <li>Escalate unresolved issues to Level 2 Technical Support</li>
+          <li>Record all issue details in support logs after each call</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-green">💬</div>
+          <h3>Communication Guidelines<span class="sub">Professional standards to follow</span></h3>
+        </div>
+        <ul class="item-list">
+          <li>Speak politely and maintain a professional tone at all times</li>
+          <li>Listen carefully before responding to any candidate query</li>
+          <li>Provide clear, step-by-step instructions without jargon</li>
+          <li>Remain calm and patient when candidates are stressed or frustrated</li>
+          <li>Never use slang, informal expressions, or negative language</li>
+          <li>Always confirm resolution before ending any call</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="section-label">Standard Call Flow</p>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-yellow">📞</div>
+        <h3>Structured Call Flow<span class="sub">Every call must follow this sequence</span></h3>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Greeting</div>
+            <div class="step-desc">Introduce yourself and MAHE Examination Support. Be warm and professional.</div>
+            <div class="script-box">"Good morning/afternoon. Thank you for contacting <strong>MAHE Examination Support</strong>. My name is <strong>[Agent Name]</strong>. How may I assist you today?"</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Candidate Verification</div>
+            <div class="step-desc">Confirm identity before providing any support. Collect Application Number and Candidate Name.</div>
+            <div class="script-box">"May I please have your <strong>Application Number</strong> so I can check your exam details?"</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Identify the Issue</div>
+            <div class="step-desc">Understand the candidate's exact problem — login, SEB, webcam, internet, or exam instructions.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Troubleshooting Guidance</div>
+            <div class="step-desc">Provide step-by-step resolution guidance. If remote access is needed, use only AnyDesk or UltraViewer with explicit candidate consent.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">Confirm Resolution</div>
+            <div class="step-desc">Verify with the candidate that their issue is fully resolved before proceeding to close the call.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <div class="step-title">Close Call Professionally</div>
+            <div class="step-desc">End the call politely. Log all issue details in the support system immediately after.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-label">Escalation Overview</p>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-red">🔺</div>
+        <h3>Escalation Matrix<span class="sub">When and how to escalate</span></h3>
+      </div>
+      <div class="escalation-row" style="background:var(--surface2);">
+        <div class="esc-badge l1">L1</div>
+        <div class="esc-info">
+          <h4>Telecaller (Level 1)</h4>
+          <p>Login assistance, SEB installation guidance, webcam/internet troubleshooting, exam instructions, basic system checks</p>
+        </div>
+      </div>
+      <div class="escalation-row" style="background:var(--surface2);">
+        <div class="esc-badge l2">L2</div>
+        <div class="esc-info">
+          <h4>Technical Support Team (Level 2)</h4>
+          <p>SEB compatibility issues, authentication errors, WMI errors, blue screen issues, advanced system configuration, login time extension requests</p>
+        </div>
+      </div>
+      <div class="escalation-row" style="background:var(--surface2);">
+        <div class="esc-badge l3">L3</div>
+        <div class="esc-info">
+          <h4>Exam Administration (Level 3)</h4>
+          <p>Server errors, exam portal failure, candidate data discrepancies, exam integrity concerns, image capture failures</p>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div class="info-banner danger" style="margin-bottom:0;">
+          <span>⚠️</span>
+          <div>Never delay escalation. If an issue cannot be resolved quickly, escalate immediately — do not leave a candidate waiting during exam time.</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-label">Golden Rules</p>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-yellow">⭐</div>
+        <h3>Telecaller Golden Rules</h3>
+      </div>
+      <div class="rule-grid">
+        <div class="rule-card"><span class="rule-n">01</span> Be polite and professional at all times</div>
+        <div class="rule-card"><span class="rule-n">02</span> Listen before responding to any query</div>
+        <div class="rule-card"><span class="rule-n">03</span> Verify candidate identity first</div>
+        <div class="rule-card"><span class="rule-n">04</span> Provide clear, step-by-step instructions</div>
+        <div class="rule-card"><span class="rule-n">05</span> Stay calm during stressful situations</div>
+        <div class="rule-card"><span class="rule-n">06</span> Never guess answers — verify first</div>
+        <div class="rule-card"><span class="rule-n">07</span> Follow escalation protocols strictly</div>
+        <div class="rule-card"><span class="rule-n">08</span> Never say "I don't know" — say "Let me confirm"</div>
+        <div class="rule-card"><span class="rule-n">09</span> Document every issue in the support log</div>
+        <div class="rule-card"><span class="rule-n">10</span> End every call professionally and politely</div>
+      </div>
+    </div>
+
+    <p class="section-label">Handling Difficult Candidates</p>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-purple">🤝</div>
+        <h3>Managing Stressed or Upset Candidates</h3>
+      </div>
+      <ul class="item-list">
+        <li>Stay calm and do not raise your voice or react defensively</li>
+        <li>Listen carefully and let the candidate express their frustration</li>
+        <li>Acknowledge their concern before jumping to solutions</li>
+        <li>Provide reassurance that you will resolve the issue</li>
+      </ul>
+      <div class="script-box" style="margin-top:14px;">"I understand your concern, and I sincerely apologize for the inconvenience. <strong>Let me help resolve this as quickly as possible.</strong>"</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       2. SYSTEM REQUIREMENTS
+  ══════════════════════════════════════════ -->
+  <div id="sysreq" class="section">
+    <div class="page-header">
+      <div class="tag">💻 Section 2</div>
+      <h1>System Requirements</h1>
+      <p>Minimum technical specifications candidates must meet to take the remote proctored examination</p>
+    </div>
+
+    <div class="info-banner warning">
+      <span>⚠️</span>
+      <div><strong>Important:</strong> Candidates CANNOT take the exam on Mobile, Tablet, or iPad. Only Windows 10+ laptops/desktops or MacBooks (macOS 11+) are supported. Availability of hardware, software, internet, and power backup is the candidate's sole responsibility.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-blue">🖥️</div>
+          <h3>Operating System</h3>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Windows</span>
+          <span class="spec-val">Windows 10 and above (with latest service pack, drivers, security patches)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">macOS</span>
+          <span class="spec-val">macOS 11 (Big Sur) or later</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Device Type</span>
+          <span class="spec-val">Desktop or Laptop only</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Mobile / Tablet</span>
+          <span class="spec-val" style="color:var(--danger);">NOT SUPPORTED ✗</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-orange">⚙️</div>
+          <h3>Hardware Requirements</h3>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Processor</span>
+          <span class="spec-val">Intel Core i5, 10th Gen+, 2.4 GHz or higher</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">RAM</span>
+          <span class="spec-val">8 GB or above</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Screen Resolution</span>
+          <span class="spec-val">1024 × 768 or above</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Webcam</span>
+          <span class="spec-val">640×480, 15 fps (internal or external, native OS)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Microphone</span>
+          <span class="spec-val">Internal or External (any model)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-green">🌐</div>
+          <h3>Internet / Network Requirements</h3>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Min Speed</span>
+          <span class="spec-val">5 Mbps dedicated (download + upload)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Response Time</span>
+          <span class="spec-val">Not more than 1000 ms</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Connectivity</span>
+          <span class="spec-val">Wired or Wireless</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Hotspot Sharing</span>
+          <span class="spec-val" style="color:var(--danger);">No other device on same hotspot</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Data Usage</span>
+          <span class="spec-val">Max 2.5 GB (for 150 min exam)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Speed Check</span>
+          <span class="spec-val"><a href="http://www.speedtest.net" target="_blank" class="url-link">speedtest.net</a></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-purple">🛡️</div>
+          <h3>Software Prerequisites</h3>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Browser</span>
+          <span class="spec-val">Latest Google Chrome (Windows/Mac)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">.NET Framework</span>
+          <span class="spec-val">4.5.2 or above</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Antivirus</span>
+          <span class="spec-val">Must be DISABLED during SEB download and exam</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Admin Access</span>
+          <span class="spec-val">Required for SEB installation</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">AnyDesk</span>
+          <span class="spec-val">Recommended for remote technical support</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-label">Download Links</p>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🔗</div>
+        <h3>Key Download Links</h3>
+      </div>
+      <div class="url-item">
+        <div class="url-icon">🌍</div>
+        <div>
+          <div class="url-label">Google Chrome Browser</div>
+          <a class="url-link" href="https://www.google.com/intl/en_in/chrome/" target="_blank">https://www.google.com/intl/en_in/chrome/</a>
+        </div>
+      </div>
+      <div class="url-item">
+        <div class="url-icon">⚙️</div>
+        <div>
+          <div class="url-label">.NET Framework 4.5.2</div>
+          <a class="url-link" href="https://dotnet.microsoft.com/en-us/download/dotnet-framework/net452" target="_blank">https://dotnet.microsoft.com/en-us/download/dotnet-framework/net452</a>
+        </div>
+      </div>
+      <div class="url-item">
+        <div class="url-icon">🖥️</div>
+        <div>
+          <div class="url-label">AnyDesk (Remote Support)</div>
+          <a class="url-link" href="https://anydesk.com/en" target="_blank">https://anydesk.com/en</a>
+        </div>
+      </div>
+      <div class="url-item">
+        <div class="url-icon">🔍</div>
+        <div>
+          <div class="url-label">Internet Speed Test</div>
+          <a class="url-link" href="http://www.speedtest.net" target="_blank">http://www.speedtest.net</a>
+        </div>
+      </div>
+      <div class="url-item">
+        <div class="url-icon">✅</div>
+        <div>
+          <div class="url-label">MeritTrac System Compatibility Check</div>
+          <a class="url-link" href="https://systemcheck.merittracpariksha.com/" target="_blank">https://systemcheck.merittracpariksha.com/</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       3. EXAM INSTRUCTIONS
+  ══════════════════════════════════════════ -->
+  <div id="examinfo" class="section">
+    <div class="page-header">
+      <div class="tag">📝 Section 3</div>
+      <h1>General Exam Instructions</h1>
+      <p>Key information and instructions to communicate to candidates before and on exam day</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-orange">📅</div>
+          <h3>Before Exam Day</h3>
+        </div>
+        <ul class="item-list">
+          <li>Download and install the Safe Exam Browser (SEB) well in advance of exam day</li>
+          <li>Complete the System Compatibility Check to verify hardware and internet</li>
+          <li>Attend the Mock Exam (two attempts available) to familiarise with the platform</li>
+          <li>Ensure the device has sufficient disk space and all updates are installed</li>
+          <li>Disable antivirus before downloading and installing SEB</li>
+          <li>Have administrator access ready for installation</li>
+          <li>Test webcam and microphone using: webcamtests.com and mictests.com</li>
+          <li>Ensure stable power supply and internet backup are available</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-green">🗓️</div>
+          <h3>Exam Day Guidelines</h3>
+        </div>
+        <ul class="item-list">
+          <li>Login at least <strong>30 minutes</strong> before the scheduled exam start time</li>
+          <li>Keep a valid government-issued Photo ID ready for identity verification</li>
+          <li>Sit in a quiet, well-lit, private room with no other individuals present</li>
+          <li>Ensure uninterrupted internet connectivity throughout the exam</li>
+          <li>Do not use goggles, earphones, or cover your face during the exam</li>
+          <li>Mobile phones are strictly prohibited during the examination</li>
+          <li>Do not close any window during the exam — contact proctor if issues arise</li>
+          <li>Ensure power backup is available for the entire exam duration</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-blue">🪪</div>
+          <h3>Identity Verification Requirements</h3>
+        </div>
+        <ul class="item-list">
+          <li><strong>Indian nationals:</strong> Aadhar Card, Driving License, or Passport (first page with name and DOB)</li>
+          <li><strong>International candidates:</strong> Nationality ID Card or Passport (first page with name and DOB)</li>
+          <li>ID must be clearly visible to the webcam — cover the ID number for privacy</li>
+          <li>A clear face photo will be captured for verification; room must be well-lit</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-red">⚠️</div>
+          <h3>Important Disclaimers</h3>
+        </div>
+        <ul class="item-list">
+          <li>The University will <strong>not</strong> be responsible for interruptions due to resource failure at the candidate's end</li>
+          <li>No request for time extension or rescheduling will be considered</li>
+          <li>Availability of hardware, software, internet, and power backup is entirely the candidate's responsibility</li>
+          <li>If any error or warning appears during the exam, inform the Proctor immediately — do not click OK or Cancel independently</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="section-label">Exam Structure</p>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-yellow">📄</div>
+        <h3>Exam Paper Structure</h3>
+      </div>
+      <div class="grid-3">
+        <div style="padding:12px; background:var(--surface2); border-radius:8px; border:1px solid var(--border);">
+          <div style="font-size:11px; color:var(--text3); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;">Part A – MCQ</div>
+          <div style="font-size:22px; font-weight:700; color:var(--accent3);">20</div>
+          <div style="font-size:12px; color:var(--text2); margin-top:2px;">Questions × 1 mark each</div>
+          <div style="font-size:11px; color:var(--text3); margin-top:4px;">Single correct answer; radio button selection</div>
+        </div>
+        <div style="padding:12px; background:var(--surface2); border-radius:8px; border:1px solid var(--border);">
+          <div style="font-size:11px; color:var(--text3); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;">Part A – MSQ</div>
+          <div style="font-size:22px; font-weight:700; color:var(--accent2);">10</div>
+          <div style="font-size:12px; color:var(--text2); margin-top:2px;">Questions × 2 marks each</div>
+          <div style="font-size:11px; color:var(--text3); margin-top:4px;">Multiple correct answers; partial marking applies</div>
+        </div>
+        <div style="padding:12px; background:var(--surface2); border-radius:8px; border:1px solid var(--border);">
+          <div style="font-size:11px; color:var(--text3); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;">Part B – DTQ</div>
+          <div style="font-size:22px; font-weight:700; color:var(--accent);">3</div>
+          <div style="font-size:12px; color:var(--text2); margin-top:2px;">Questions × 10 marks each</div>
+          <div style="font-size:11px; color:var(--text3); margin-top:4px;">Descriptive; type answer in text window provided</div>
+        </div>
+      </div>
+      <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap;">
+        <div style="padding:8px 14px; background:var(--surface2); border-radius:6px; border:1px solid var(--border); font-size:12px; color:var(--text2);">⏱️ Total Duration: <strong style="color:var(--text);">2 Hours 30 Minutes (150 mins)</strong></div>
+        <div style="padding:8px 14px; background:var(--surface2); border-radius:6px; border:1px solid var(--border); font-size:12px; color:var(--text2);">❓ Total Questions: <strong style="color:var(--text);">33 Questions</strong></div>
+        <div style="padding:8px 14px; background:var(--surface2); border-radius:6px; border:1px solid var(--border); font-size:12px; color:var(--text2);">🔢 3 Sections accessible via left panel</div>
+        <div style="padding:8px 14px; background:var(--surface2); border-radius:6px; border:1px solid var(--border); font-size:12px; color:var(--text2);">🔚 End Test: Available only after 60 minutes</div>
+      </div>
+    </div>
+
+    <p class="section-label">Important URLs & Contacts</p>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🔗</div>
+        <h3>Exam Portal & Support Links</h3>
+      </div>
+      <div class="url-item">
+        <div class="url-icon">🔐</div>
+        <div>
+          <div class="url-label">SEB Candidate Login Portal</div>
+          <a class="url-link" href="https://seb.online-ap1.com/maheonlinefeb2026/candidate-login" target="_blank">https://seb.online-ap1.com/maheonlinefeb2026/candidate-login</a>
+        </div>
+      </div>
+      <div class="url-item">
+        <div class="url-icon">📷</div>
+        <div>
+          <div class="url-label">Webcam Test</div>
+          <a class="url-link" href="https://webcamtests.com/" target="_blank">https://webcamtests.com/</a>
+        </div>
+      </div>
+      <div class="url-item">
+        <div class="url-icon">🎤</div>
+        <div>
+          <div class="url-label">Microphone Test</div>
+          <a class="url-link" href="https://mictests.com/" target="_blank">https://mictests.com/</a>
+        </div>
+      </div>
+      <div class="url-item">
+        <div class="url-icon">✅</div>
+        <div>
+          <div class="url-label">System Compatibility Check</div>
+          <a class="url-link" href="https://systemcheck.merittracpariksha.com/" target="_blank">https://systemcheck.merittracpariksha.com/</a>
+        </div>
+      </div>
+      <div class="url-item">
+        <div class="url-icon">📡</div>
+        <div>
+          <div class="url-label">Internet Speed Test</div>
+          <a class="url-link" href="http://www.speedtest.net" target="_blank">http://www.speedtest.net</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       4. EXAM PROCESS
+  ══════════════════════════════════════════ -->
+  <div id="process" class="section">
+    <div class="page-header">
+      <div class="tag">🔄 Section 4</div>
+      <h1>Remote Proctored Exam Process</h1>
+      <p>Complete step-by-step walkthrough of the MAHE Online Remote Proctored Examination process</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- LEFT: SEB Download Process -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-blue">⬇️</div>
+          <h3>SEB Download & Installation<span class="sub">Steps 1–5 (do this before exam day)</span></h3>
+        </div>
+        <div class="process-flow">
+          <div class="process-step">
+            <div class="process-num">1</div>
+            <div class="process-content">
+              <div class="process-title">Candidate Login to SEB Portal</div>
+              <div class="process-desc">
+                Visit the SEB portal: <code style="font-size:11px; color:var(--accent3);">seb.online-ap1.com/maheonlinefeb2026/candidate-login</code>
+                <ul>
+                  <li>Enter Roll Number and Date of Birth (DD-MM-YYYY format)</li>
+                  <li>Enter the Captcha code displayed</li>
+                  <li>Click the LOG IN button</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">2</div>
+            <div class="process-content">
+              <div class="process-title">View Exam Login Credentials</div>
+              <div class="process-desc">
+                Examination Login Credentials page displays:
+                <ul>
+                  <li>Candidate details (name, DOB, gender)</li>
+                  <li>Mock Exam Attempt 1 Login ID and password</li>
+                  <li>Mock Exam Attempt 2 Login ID and password</li>
+                  <li>Exam date range and batch time</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">3</div>
+            <div class="process-content">
+              <div class="process-title">System Compatibility Check</div>
+              <div class="process-desc">Click "System Compatibility Check" to verify the system meets all specifications before downloading SEB.</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">4</div>
+            <div class="process-content">
+              <div class="process-title">Download SEB</div>
+              <div class="process-desc">
+                <ul>
+                  <li><strong>Windows:</strong> Click "Secure Examination Browser (SEB) for Windows"</li>
+                  <li><strong>Mac:</strong> Download both "Secure Examination Installation Pack for Mac" AND "Secure Examination Browser (SEB) for Mac"</li>
+                  <li>Disable antivirus before downloading</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">5</div>
+            <div class="process-content">
+              <div class="process-title">Install SEB</div>
+              <div class="process-desc">
+                <strong>Windows:</strong> Double-click the downloaded file → Click "Install >" → Allow permissions → Wait for installation to complete → Click Close
+                <br><br>
+                <strong>Mac:</strong> Double-click SafeExamBrowser-3.6.1.dmg → Drag to Applications → Run MAHE_SEB_3.6.1_NEW_MAHE installer → Double-click SEB file → Enter password: <strong>MAHE</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Exam Day Process -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-orange">🎓</div>
+          <h3>Exam Day Procedure<span class="sub">Steps 6–14 (on exam day)</span></h3>
+        </div>
+        <div class="process-flow">
+          <div class="process-step">
+            <div class="process-num">6</div>
+            <div class="process-content">
+              <div class="process-title">Launch SEB</div>
+              <div class="process-desc">Double-click "Mahe SEB" desktop icon → Click Yes to allow → Confirm closing of running apps → Click OK</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">7</div>
+            <div class="process-content">
+              <div class="process-title">Sign In to Exam</div>
+              <div class="process-desc">Enter Login ID and Date of Birth provided by the University → Check "I'm not a robot" → Click SIGN IN</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">8</div>
+            <div class="process-content">
+              <div class="process-title">Click Start Assessment</div>
+              <div class="process-desc">Click "Start" on the active assessment card displayed on the dashboard</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">9</div>
+            <div class="process-content">
+              <div class="process-title">Read & Agree to Rules</div>
+              <div class="process-desc">Read the Candidate Rules Agreement carefully → Check "I have read and agree to the rules" → Click CONTINUE</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">10</div>
+            <div class="process-content">
+              <div class="process-title">System Requirements Check</div>
+              <div class="process-desc">Allow location access → System verifies: Browser compatibility, Webcam, Microphone, Internet, Location, Screen sharing → Click "Start Capture" → Share Entire Screen</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">11</div>
+            <div class="process-content">
+              <div class="process-title">Face Photo Capture</div>
+              <div class="process-desc">Sit in well-lit room → Face camera clearly → Click "Take Picture" → If rejected, click "Re-Take" → Do not wear goggles or earphones</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">12</div>
+            <div class="process-content">
+              <div class="process-title">ID Proof Capture</div>
+              <div class="process-desc">Show government-issued ID to webcam → Cover the ID number → Click TAKE PICTURE</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">13</div>
+            <div class="process-content">
+              <div class="process-title">Start Exam</div>
+              <div class="process-desc">Read all instructions → Check terms agreement box → Click START ASSESSMENT → Attempt all sections (MCQ, MSQ, DTQ)</div>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="process-num">14</div>
+            <div class="process-content">
+              <div class="process-title">End & Submit Exam</div>
+              <div class="process-desc">After 60 mins, "END EXAM" button appears at last question → Review summary → Click Yes → Click CONFIRM to submit. Exam auto-submits when time expires.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       5. DO'S
+  ══════════════════════════════════════════ -->
+  <div id="dos" class="section">
+    <div class="page-header">
+      <div class="tag">✅ Section 5</div>
+      <h1>Telecaller Do's</h1>
+      <p>Mandatory best practices for all tele-support agents — follow these on every call</p>
+    </div>
+
+    <div class="info-banner info">
+      <span>ℹ️</span>
+      <div>These are the core behavioral standards from the MAHE Telecaller Training Handbook. Adhering to these ensures consistent, professional, and effective candidate support.</div>
+    </div>
+
+    <div style="max-width: 800px;">
+      <div class="do-item"><span class="do-icon">✓</span><div><strong>Speak politely and maintain a professional tone</strong> at all times, regardless of the candidate's demeanor or situation.</div></div>
+      <div class="do-item"><span class="do-icon">✓</span><div><strong>Listen carefully before responding.</strong> Allow the candidate to fully explain their issue before providing solutions.</div></div>
+      <div class="do-item"><span class="do-icon">✓</span><div><strong>Verify candidate identity first</strong> (Application Number + Name) before providing any support or sharing any exam details.</div></div>
+      <div class="do-item"><span class="do-icon">✓</span><div><strong>Provide clear, step-by-step instructions.</strong> Break down complex processes into simple, actionable steps the candidate can follow.</div></div>
+      <div class="do-item"><span class="do-icon">✓</span><div><strong>Remain calm if the candidate is stressed or upset.</strong> Use empathetic language and reassure them that you will help resolve the issue.
+        <span class="example">✓ "I understand your concern. Let me help resolve this quickly."</span>
+      </div></div>
+      <div class="do-item"><span class="do-icon">✓</span><div><strong>Record issue details in support logs</strong> after every call — include Application Number, issue type, steps taken, and outcome.</div></div>
+      <div class="do-item"><span class="do-icon">✓</span><div><strong>Follow escalation protocols promptly.</strong> Escalate to L2/L3 without delay when an issue is beyond Level 1 resolution capability.</div></div>
+      <div class="do-item"><span class="do-icon">✓</span><div><strong>Confirm resolution before closing the call.</strong> Ask the candidate to verify the issue is resolved and they can proceed.</div></div>
+      <div class="do-item"><span class="do-icon">✓</span><div><strong>Request candidate consent</strong> before initiating any remote access session via AnyDesk or UltraViewer.</div></div>
+      <div class="do-item"><span class="do-icon">✓</span><div><strong>End every call professionally</strong> with a polite close — thank the candidate and wish them well for the exam.</div></div>
+      <div class="do-item"><span class="do-icon">✓</span><div><strong>When unsure, say "Let me confirm and get back to you"</strong> — always verify before providing information rather than guessing.</div></div>
+      <div class="do-item"><span class="do-icon">✓</span><div><strong>Guide candidates to disable antivirus</strong> before SEB download (with their consent), and advise them to re-enable after the exam.</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       6. DON'TS
+  ══════════════════════════════════════════ -->
+  <div id="donts" class="section">
+    <div class="page-header">
+      <div class="tag">🚫 Section 6</div>
+      <h1>Telecaller Don'ts</h1>
+      <p>Actions strictly prohibited for all tele-support agents — violating these damages trust and exam integrity</p>
+    </div>
+
+    <div class="info-banner danger">
+      <span>🚨</span>
+      <div>The following are <strong>strictly prohibited behaviors</strong> for all tele-support agents. These are directly from the MAHE Telecaller Training Handbook and must be followed without exception.</div>
+    </div>
+
+    <div style="max-width: 800px;">
+      <div class="dont-item"><span class="dont-icon">✗</span><div><strong>Do Not Argue With Candidates.</strong> Even if the candidate is upset or incorrect, never argue or respond with frustration.
+        <span class="example">✗ Wrong: "You should have done this earlier." &nbsp;|&nbsp; ✓ Correct: "Let me help you resolve this."</span>
+      </div></div>
+      <div class="dont-item"><span class="dont-icon">✗</span><div><strong>Do Not Provide Incorrect or Unverified Information.</strong> Never guess or assume answers. If unsure, verify with a supervisor before responding.
+        <span class="example">✓ Say: "Let me confirm this information and get back to you."</span>
+      </div></div>
+      <div class="dont-item"><span class="dont-icon">✗</span><div><strong>Do Not Access Personal Files During Remote Support.</strong> When using AnyDesk or UltraViewer, access only what is required for exam setup. Browsing personal or unrelated files is strictly prohibited.</div></div>
+      <div class="dont-item"><span class="dont-icon">✗</span><div><strong>Do Not Disconnect Calls Abruptly.</strong> Always confirm the issue is resolved and close calls politely. Never hang up without proper closure.</div></div>
+      <div class="dont-item"><span class="dont-icon">✗</span><div><strong>Do Not Use Unprofessional Language.</strong> Avoid slang, informal expressions, sarcasm, or any negative statements during calls.</div></div>
+      <div class="dont-item"><span class="dont-icon">✗</span><div><strong>Do Not Ignore Candidate Concerns.</strong> Even if the issue seems minor or repetitive, acknowledge it fully and provide proper guidance every time.</div></div>
+      <div class="dont-item"><span class="dont-icon">✗</span><div><strong>Do Not Delay Escalation.</strong> If the issue cannot be resolved quickly at Level 1, escalate immediately. Delaying wastes exam time for the candidate.</div></div>
+      <div class="dont-item"><span class="dont-icon">✗</span><div><strong>Do Not Say "I Don't Know."</strong> This undermines confidence. Instead, say "Let me check on that for you" and find the right answer.</div></div>
+      <div class="dont-item"><span class="dont-icon">✗</span><div><strong>Do Not Initiate Remote Access Without Consent.</strong> Never connect to a candidate's system via AnyDesk or UltraViewer without their explicit verbal consent.</div></div>
+      <div class="dont-item"><span class="dont-icon">✗</span><div><strong>Do Not Forget to Log Issues.</strong> Every call and every issue must be documented in the support log immediately after the call ends.</div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       7. TROUBLESHOOTING FAQ
+  ══════════════════════════════════════════ -->
+  <div id="faq" class="section">
+    <div class="page-header">
+      <div class="tag">🔧 Section 7</div>
+      <h1>Troubleshooting FAQ</h1>
+      <p>Categorized issue resolution guide for common candidate problems — sourced from Master FAQ v2.0</p>
+    </div>
+
+    <div class="info-banner info">
+      <span>💡</span>
+      <div>Click any category to expand troubleshooting steps. Always check system configuration (Windows 10+, i5, 8GB RAM, 5Mbps internet, antivirus disabled) before troubleshooting.</div>
+    </div>
+
+    <!-- SYSTEM CONFIG QUICK REF -->
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-header">
+        <div class="card-icon icon-yellow">⚡</div>
+        <h3>Pre-Troubleshooting System Check<span class="sub">Verify these first on every technical call</span></h3>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <span class="badge badge-blue">Windows 10+</span>
+        <span class="badge badge-blue">Intel i5+</span>
+        <span class="badge badge-blue">8GB RAM</span>
+        <span class="badge badge-blue">2.2 GHz+</span>
+        <span class="badge badge-orange">5 Mbps Internet</span>
+        <span class="badge badge-red">Antivirus DISABLED</span>
+        <span class="badge badge-green">Admin Access</span>
+        <span class="badge badge-green">Chrome Latest</span>
+      </div>
+      <div style="font-size:12px; color:var(--text2); margin-top:10px;">To check system specs: type <span style="font-family:'DM Mono',monospace; color:var(--accent2); background:var(--surface3); padding:2px 6px; border-radius:4px; font-size:11px;">"About Your PC"</span> in Windows search bar and review the details.</div>
+    </div>
+
+    <!-- CATEGORY: LOGIN ISSUES -->
+    <div class="faq-cat" id="faq-login">
+      <div class="faq-cat-header" onclick="toggleFaqCat('faq-login')">
+        <span style="font-size:16px;">🔐</span>
+        <span class="faq-cat-title">Login Issues</span>
+        <span class="faq-count badge badge-red">5 Issues</span>
+        <span class="faq-arrow">▶</span>
+      </div>
+      <div class="faq-items">
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">Candidate unable to login — "Wrong Username or Password" error</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              Cross-check the login credentials with the Candidate Database. Pay close attention to visually similar characters:
+              <ul>
+                <li>Confusing characters: <span class="code">0</span> (zero) vs <span class="code">O</span> (letter O)</li>
+                <li>Confusing characters: <span class="code">1</span> (one) vs <span class="code">I</span> (capital i) vs <span class="code">l</span> (lowercase L)</li>
+                <li>Verify the Login ID format and date of birth format (DD-MM-YYYY)</li>
+                <li>Re-share correct credentials with the candidate</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">"Login Time Expired" or "Login Attempts Exceeded" error</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              This cannot be resolved at Level 1. Escalate immediately:
+              <ul>
+                <li>Inform the Project Manager or next-level support team</li>
+                <li>Request login time extension or attempt reset</li>
+                <li>Note the candidate's roll number and exact error message</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">"Unable to Login" error while attending the exam</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Ask the candidate to wait for 3 minutes and try again</li>
+                <li>If the error persists, check internet connectivity</li>
+                <li>Escalate to L2 if unresolved after retry</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">"Early Start Not Allowed" error</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Candidate is attempting to login before the allowed batch start time</li>
+                <li>Advise the candidate to login as per their scheduled batch time</li>
+                <li>Confirm the candidate's batch schedule from the credentials page</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">Candidate doesn't have login credentials</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Guide candidate to visit the SEB portal and login with Roll Number + DOB</li>
+                <li>Login credentials (Login ID + Password) are displayed on the Examination Login Credentials page after successful portal login</li>
+                <li>Password is typically the candidate's date of birth in DD-Month-YYYY format</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY: SEB INSTALLATION -->
+    <div class="faq-cat" id="faq-seb">
+      <div class="faq-cat-header" onclick="toggleFaqCat('faq-seb')">
+        <span style="font-size:16px;">⬇️</span>
+        <span class="faq-cat-title">SEB Download & Installation Issues</span>
+        <span class="faq-count badge badge-orange">6 Issues</span>
+        <span class="faq-arrow">▶</span>
+      </div>
+      <div class="faq-items">
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">"Error 404" while downloading SEB or very slow download speed</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Try using a different browser (Chrome is recommended)</li>
+                <li>Transfer the SEB file manually if needed (via USB or another method)</li>
+                <li>Check and ensure a stable internet connection</li>
+                <li>Verify antivirus is disabled before attempting download</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">"Unauthenticated Browser Detected. Please reinstall latest SEB" error</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Check if the latest SEB version is installed</li>
+                <li>If using an old version, uninstall it completely from Control Panel</li>
+                <li>Download and install the latest SEB from the candidate portal</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">SEB installation error codes: 1603, 1638, 161G, or 1633</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Click OK on the error dialog</li>
+                <li>Uninstall SEB from Control Panel</li>
+                <li>Navigate to <span class="code">C:\Program Files (x86)</span> and delete the MeritTrac or SEB folder</li>
+                <li>Reinstall SEB fresh from the candidate portal</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">SEB installation is taking too long / hanging</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Force stop the installation via Task Manager (Ctrl+Shift+Esc)</li>
+                <li>Check available disk space on C: Drive (should have at least 1–2 GB free)</li>
+                <li>Ensure a stable internet connection or switch to another network</li>
+                <li>Retry the installation after clearing temp files</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">SEB flagged as a virus or security threat by antivirus</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              Antivirus must be disabled. Steps:
+              <ul>
+                <li>Go to Windows Security → Virus & Threat Protection → Manage Settings</li>
+                <li>Toggle OFF: Real-time protection, Cloud-delivered protection</li>
+                <li>If SEB was quarantined: Windows Security → Protection History → find "Threat Quarantined" → Actions → Restore</li>
+                <li>For other antivirus (Norton, McAfee, Avast, AVG): right-click tray icon → Disable/Pause (select duration)</li>
+                <li>Re-enable antivirus after the exam is complete</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">SEB shortcuts not visible on desktop after installation</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Search for "Windows Security" in the Start menu</li>
+                <li>Go to Protection History → Find "Threat Quarantined"</li>
+                <li>Select Actions → Allow</li>
+                <li>Then try launching SEB again — shortcuts should appear</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY: SEB LAUNCH ISSUES -->
+    <div class="faq-cat" id="faq-seblaunch">
+      <div class="faq-cat-header" onclick="toggleFaqCat('faq-seblaunch')">
+        <span style="font-size:16px;">🚀</span>
+        <span class="faq-cat-title">SEB Launch Issues</span>
+        <span class="faq-count badge badge-orange">4 Issues</span>
+        <span class="faq-arrow">▶</span>
+      </div>
+      <div class="faq-items">
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">"Detected Virtual Machine" error when launching SEB</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Press <span class="code">Windows + R</span>, type <span class="code">ncpa.cpl</span>, and press Enter</li>
+                <li>Find and disable all virtual adapters (VMware, VirtualBox, etc.)</li>
+                <li>With candidate permission, uninstall virtual software from Control Panel</li>
+                <li>Restart computer and try launching SEB again</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">"Launcher Controller" error when launching SEB</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Check if Windows is up to date — install pending updates</li>
+                <li>If unresolved, rebuild the WMI Repository (escalate to L2 for this)</li>
+                <li>L2 steps: Stop WMI service → rename repository folder → reset repository → restart WMI service</li>
+                <li>Run <span class="code">sfc /scannow</span> if needed</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">Blue screen error when running SEB</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Check if Windows is fully up to date</li>
+                <li>If error references "CSharp Runtime.dll": Install/Reinstall <span class="code">VC_redist.x86</span></li>
+                <li>Escalate to L2 if not resolved after above steps</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">"Black screen" at the start of the exam</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Disable antivirus (with candidate permission)</li>
+                <li>Check Task Manager — if CPU or memory is at 100%, clean up temp files:</li>
+                <li>Press <span class="code">Win+R</span> → type <span class="code">temp</span> → delete all files</li>
+                <li>Press <span class="code">Win+R</span> → type <span class="code">%temp%</span> → delete all files</li>
+                <li>Press <span class="code">Win+R</span> → type <span class="code">prefetch</span> → delete all files</li>
+                <li>Run <span class="code">sfc /scannow</span> if required</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY: CAMERA ISSUES -->
+    <div class="faq-cat" id="faq-camera">
+      <div class="faq-cat-header" onclick="toggleFaqCat('faq-camera')">
+        <span style="font-size:16px;">📷</span>
+        <span class="faq-cat-title">Camera & Microphone Issues</span>
+        <span class="faq-count badge badge-blue">4 Issues</span>
+        <span class="faq-arrow">▶</span>
+      </div>
+      <div class="faq-items">
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">"Multiple camera drivers detected" error</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Uninstall non-original or third-party webcam software (e.g., OBS Studio, HP OMEN Camera)</li>
+                <li>Go to Device Manager → Cameras → disable one of the detected drivers</li>
+                <li>Retry the system check</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">Camera or microphone not working at all</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Test using webcam tester: <span class="code">webcamtests.com</span></li>
+                <li>Test mic using: <span class="code">mictests.com</span></li>
+                <li>Run MeritTrac System Check: <span class="code">systemcheck.merittracpariksha.com</span></li>
+                <li>Check camera/mic permissions in browser settings</li>
+                <li>If still unresolved, update Windows and device drivers</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">Camera showing a black screen</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Check for a physical camera privacy lock or cover on the device</li>
+                <li>In Device Manager → Cameras → disable the camera, then re-enable it</li>
+                <li>Restart the browser and try again</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">Low or muted microphone volume</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Open Sound Settings from the search bar</li>
+                <li>Navigate to Input Devices</li>
+                <li>Select the active microphone and increase the volume/level</li>
+                <li>Test again using mictests.com</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY: INTERNET ISSUES -->
+    <div class="faq-cat" id="faq-internet">
+      <div class="faq-cat-header" onclick="toggleFaqCat('faq-internet')">
+        <span style="font-size:16px;">🌐</span>
+        <span class="faq-cat-title">Internet & Connectivity Issues</span>
+        <span class="faq-count badge badge-green">3 Issues</span>
+        <span class="faq-arrow">▶</span>
+      </div>
+      <div class="faq-items">
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">Internet speed check taking too long despite good connection</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Switch to a different network and retry the speed check</li>
+                <li>Ensure no other devices are sharing the same hotspot or WiFi</li>
+                <li>Try a wired ethernet connection if possible</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">"Unable to contact server" error during exam</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Check the internet connection immediately</li>
+                <li>Ask candidate to wait 3 minutes and retry</li>
+                <li>If possible, switch to a more stable network</li>
+                <li>Escalate to L2/L3 if the error persists</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">General internet troubleshooting steps</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Verify internet speed is at least 5 Mbps using speedtest.net</li>
+                <li>Move closer to the WiFi router</li>
+                <li>Disconnect other devices from the same network</li>
+                <li>Avoid shared hotspot connections during exam</li>
+                <li>Restart the modem/router if necessary</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY: SYSTEM COMPATIBILITY -->
+    <div class="faq-cat" id="faq-compat">
+      <div class="faq-cat-header" onclick="toggleFaqCat('faq-compat')">
+        <span style="font-size:16px;">🖥️</span>
+        <span class="faq-cat-title">System Compatibility & Exam Platform Issues</span>
+        <span class="faq-count badge badge-blue">4 Issues</span>
+        <span class="faq-arrow">▶</span>
+      </div>
+      <div class="faq-items">
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">"Stuck on loading" after capturing candidate's image</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Note the candidate's roll number and inform the Project Manager immediately</li>
+                <li>Verify internet speed</li>
+                <li>Escalate to L3 — move candidate to V3 environment if available</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">"White screen" during the exam</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li>Check the internet connection</li>
+                <li>Try switching to a different network</li>
+                <li>Check system disk space, CPU utilization, and memory usage via Task Manager</li>
+                <li>Escalate if unresolved</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">System compatibility check fails on specific items</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li><strong>Browser:</strong> Update Chrome to the latest version</li>
+                <li><strong>Webcam:</strong> Check device manager, reconnect external webcam, update drivers</li>
+                <li><strong>Microphone:</strong> Check sound settings and input device volume</li>
+                <li><strong>Internet:</strong> Ensure 5 Mbps+ and response time under 1000ms</li>
+                <li><strong>Screen:</strong> Select "Entire Screen" when prompted to share screen</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaqItem(this)">
+          <div class="faq-q">
+            <div class="faq-q-icon">Q</div>
+            <div class="faq-q-text">Any error or warning appears on exam screen during exam</div>
+            <span class="faq-toggle">▶</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-text">
+              <ul>
+                <li><strong>Critical instruction:</strong> Advise candidate to DO NOT click OK or Cancel on any popup</li>
+                <li>Candidate must inform the Proctor (via Chat) immediately</li>
+                <li>Tele-support agent should escalate to L2/L3 and note the error details</li>
+                <li>If display or image issues occur during the exam, these must be reported to the Proctor during the exam — post-exam complaints will not be considered</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       8. PROCESS MANUAL
+  ══════════════════════════════════════════ -->
+  <div id="manual" class="section">
+    <div class="page-header">
+      <div class="tag">📁 Section 8</div>
+      <h1>Process Manual</h1>
+      <p>Operational instructions for tele-support agents — issue handling, escalation procedures, and remote access guidelines</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-blue">📞</div>
+          <h3>Steps to Assist Candidates<span class="sub">Standard operating procedure for each call</span></h3>
+        </div>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Greet and Introduce</div>
+              <div class="step-desc">Use the standard greeting script. Confirm you are from MAHE Examination Support.</div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Verify Candidate Identity</div>
+              <div class="step-desc">Collect Application Number and Candidate Name before providing any support. Never skip this step.</div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Understand the Issue</div>
+              <div class="step-desc">Listen fully. Categorize: Login? SEB? Webcam? Internet? Exam instructions? System compatibility?</div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <div class="step-title">Run Pre-Check</div>
+              <div class="step-desc">Verify system meets minimum specs: OS, RAM, processor, internet speed, antivirus status, admin rights.</div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <div class="step-title">Apply Resolution Steps</div>
+              <div class="step-desc">Follow the FAQ troubleshooting guide. Guide candidate step-by-step. Use remote access only with explicit consent.</div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">6</div>
+            <div class="step-content">
+              <div class="step-title">Confirm Resolution or Escalate</div>
+              <div class="step-desc">If resolved — confirm with candidate and close. If unresolved — escalate to L2 immediately with full issue details.</div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">7</div>
+            <div class="step-content">
+              <div class="step-title">Log and Close</div>
+              <div class="step-desc">Document: Application Number, issue type, steps taken, outcome. Close call professionally.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header">
+            <div class="card-icon icon-orange">🔺</div>
+            <h3>Escalation Procedures</h3>
+          </div>
+          <div class="escalation-row" style="background:var(--surface2);">
+            <div class="esc-badge l1">L1</div>
+            <div class="esc-info">
+              <h4>Level 1 — Telecaller</h4>
+              <p>Login help, SEB guidance, webcam/mic/internet troubleshooting, exam instructions, basic system checks, antivirus disable guidance</p>
+            </div>
+          </div>
+          <div class="escalation-row" style="background:var(--surface2);">
+            <div class="esc-badge l2">L2</div>
+            <div class="esc-info">
+              <h4>Level 2 — Technical Support</h4>
+              <p>Advanced SEB issues (error codes, WMI errors, blue screen, virtual machine detection), authentication failures, login time extension, disk/system repair</p>
+            </div>
+          </div>
+          <div class="escalation-row" style="background:var(--surface2);">
+            <div class="esc-badge l3">L3</div>
+            <div class="esc-info">
+              <h4>Level 3 — Exam Administration</h4>
+              <p>Server/portal failures, image capture failures, exam integrity issues, candidate data discrepancies, proctor system issues</p>
+            </div>
+          </div>
+          <div class="info-banner danger" style="margin-top:14px; margin-bottom:0;">
+            <span>⚠️</span>
+            <div>Escalate issues such as server errors, exam portal failure, login authentication errors, or SEB compatibility issues immediately without delay.</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header">
+            <div class="card-icon icon-purple">🖥️</div>
+            <h3>Remote Access Guidelines<span class="sub">AnyDesk & UltraViewer</span></h3>
+          </div>
+          <ul class="item-list">
+            <li>Remote access must only be initiated with <strong>explicit verbal consent</strong> from the candidate</li>
+            <li>Approved tools only: <strong>AnyDesk</strong> or <strong>UltraViewer</strong></li>
+            <li>Access only areas required for exam setup — do not browse personal folders</li>
+            <li>Accessing personal files or unrelated system data is <strong>strictly prohibited</strong></li>
+            <li>Always seek candidate permission before uninstalling any software</li>
+            <li>Terminate remote session as soon as the issue is resolved</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon icon-green">📋</div>
+            <h3>Issue Logging Requirements</h3>
+          </div>
+          <ul class="item-list">
+            <li><strong>Application Number</strong> of the candidate</li>
+            <li><strong>Issue category</strong> (Login / SEB / Camera / Internet / Platform)</li>
+            <li><strong>Exact error message</strong> or description reported by candidate</li>
+            <li><strong>Steps taken</strong> during troubleshooting</li>
+            <li><strong>Outcome</strong> — Resolved / Escalated to L2 / Escalated to L3</li>
+            <li><strong>Time and date</strong> of the call</li>
+            <li><strong>Agent name</strong> handling the call</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-label">Important Operational Notes</p>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-yellow">📌</div>
+        <h3>Critical Operational Reminders</h3>
+      </div>
+      <div class="grid-2">
+        <ul class="item-list">
+          <li>Always seek candidate permission before uninstalling any software during remote support</li>
+          <li>Escalate complex issues to L2 support as required — do not attempt advanced fixes unguided</li>
+          <li>Ensure stable internet and proper system configuration are verified before beginning any troubleshooting session</li>
+          <li>The University will not be responsible for interruptions due to resource failure at candidate's end — communicate this calmly if needed</li>
+        </ul>
+        <ul class="item-list">
+          <li>No time extension or rescheduling requests will be entertained — advise candidates accordingly</li>
+          <li>If a candidate reports errors or warnings on exam screen, instruct them NOT to click OK/Cancel — they must contact the Proctor via Chat</li>
+          <li>Display or image issues during the exam must be reported to the Proctor during the exam — post-exam complaints are not considered</li>
+          <li>Document every single interaction regardless of whether it was resolved at L1 or escalated</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelector(`nav a[data-section="${id}"]`).classList.add('active');
+  }
+
+  function toggleFaqCat(id) {
+    const cat = document.getElementById(id);
+    cat.classList.toggle('open');
+  }
+
+  function toggleFaqItem(el) {
+    el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
